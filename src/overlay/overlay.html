@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EchoScribe</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../shared/theme.css" />
+    <link rel="stylesheet" href="./overlay.css" />
+  </head>
+  <body>
+    <!-- The whole pill is a drag handle (Tauri handles the drag natively). -->
+    <div class="pill" id="pill" data-tauri-drag-region>
+      <div class="status-dot" id="status-dot" data-tauri-drag-region></div>
+      <div class="waveform" id="waveform" data-tauri-drag-region>
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+      </div>
+      <span class="hint-label" id="hint-label" data-tauri-drag-region>Ready</span>
+    </div>
+    <script type="module" src="./overlay.ts"></script>
+  </body>
+</html>

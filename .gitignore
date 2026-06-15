@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+src-tauri/target/
+src-tauri/gen/
+
+# Local model cache (downloaded at runtime; never committed)
+models/
+*.bin
+*.gguf
+!test/fixtures/*
+
+# Editor / OS
+.DS_Store
+.vscode/*
+!.vscode/extensions.json

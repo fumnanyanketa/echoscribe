@@ -1,0 +1,49 @@
+[package]
+name = "echoscribe"
+version = "2.0.0"
+description = "EchoScribe — system-wide, fully-local dictation"
+authors = ["Fumnanya"]
+edition = "2021"
+
+[lib]
+name = "echoscribe_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "macos-private-api"] }
+tauri-plugin-global-shortcut = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+anyhow = "1"
+thiserror = "2"
+
+# Audio capture (cross-platform: CoreAudio / WASAPI / ALSA-Pulse)
+cpal = "0.15"
+
+# Keystroke / paste injection into the focused app
+enigo = "0.3"
+
+# Clipboard get/set for the paste-output strategy
+arboard = "3"
+
+# Model download (first-run) + integrity check
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls"] }
+sha2 = "0.10"
+hex = "0.4"
+
+# Local Whisper inference (whisper.cpp bindings). Metal accel on macOS.
+[target.'cfg(target_os = "macos")'.dependencies]
+whisper-rs = { version = "0.14", features = ["metal"] }
+
+[target.'cfg(not(target_os = "macos"))'.dependencies]
+whisper-rs = { version = "0.14" }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

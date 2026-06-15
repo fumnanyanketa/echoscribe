@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EchoScribe — Settings</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../shared/theme.css" />
+    <link rel="stylesheet" href="./settings.css" />
+  </head>
+  <body>
+    <div class="app">
+      <div class="inner">
+        <header>
+          <div class="brand">
+            <div class="brand-name">EchoScribe</div>
+            <div class="brand-sub">Dictation, anywhere</div>
+          </div>
+          <div class="header-right">
+            <div class="waveform" id="waveform" style="opacity: 0">
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+            </div>
+            <div class="status-badge" id="status-badge">
+              <div class="status-dot"></div>
+              <span id="status-text">Ready</span>
+            </div>
+            <span class="word-count" id="word-count">0 words</span>
+          </div>
+        </header>
+
+        <!-- Transcript scratchpad / history (ported from V1). -->
+        <div class="transcription-wrapper">
+          <div class="transcription-inner" id="transcription-inner">
+            <textarea
+              id="transcription-area"
+              placeholder="Dictated text appears here, and is typed into whatever app you're focused on…"
+              spellcheck="true"
+            ></textarea>
+            <div class="interim-overlay">
+              <div class="interim-text" id="interim-text"></div>
+            </div>
+            <div class="controls-bar">
+              <div class="controls-left">
+                <button class="record-btn" id="record-btn">
+                  <span id="record-label">Record</span>
+                </button>
+              </div>
+              <div class="controls-right">
+                <button class="icon-btn" id="clear-btn" title="Clear all">🗑</button>
+                <button class="icon-btn" id="copy-btn" title="Copy text">📋</button>
+                <button class="icon-btn" id="download-btn" title="Download .txt">⬇</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Settings grid -->
+        <section class="settings-grid">
+          <div class="field">
+            <label for="model-select">Whisper model (local)</label>
+            <div class="field-row">
+              <select id="model-select"></select>
+              <button class="icon-btn" id="download-model-btn" title="Download model">⬇</button>
+            </div>
+            <div class="progress" id="model-progress" hidden>
+              <div class="progress-bar" id="model-progress-bar"></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="lang-select">Language</label>
+            <select id="lang-select">
+              <option value="auto">Auto-detect</option>
+              <option value="en">English</option>
+              <option value="fi">Finnish</option>
+              <option value="fr">French</option>
+              <option value="de">German</option>
+              <option value="es">Spanish</option>
+              <option value="pt">Portuguese</option>
+              <option value="yo">Yoruba</option>
+              <option value="ig">Igbo</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="hotkey-input">Global hotkey</label>
+            <input id="hotkey-input" type="text" value="CmdOrCtrl+Space" />
+          </div>
+
+          <div class="field">
+            <label for="hotkey-mode">Hotkey mode</label>
+            <select id="hotkey-mode">
+              <option value="hold">Push-to-talk (hold)</option>
+              <option value="toggle">Toggle (tap)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="output-mode">Text output</label>
+            <select id="output-mode">
+              <option value="paste">Auto-paste (clipboard)</option>
+              <option value="type">Direct keystrokes</option>
+            </select>
+          </div>
+        </section>
+
+        <p class="hint">
+          Fully local &amp; private — audio never leaves your device. Hold the
+          hotkey, speak, and your words are typed into the focused app.
+        </p>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    <script type="module" src="./settings.ts"></script>
+  </body>
+</html>

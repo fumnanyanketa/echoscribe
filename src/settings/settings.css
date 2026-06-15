@@ -1,0 +1,233 @@
+/* Settings window layout. Reuses shared theme tokens; adds the page chrome
+ * and settings grid that V1's single-page layout didn't need. */
+html,
+body {
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+      ellipse 80% 50% at 20% 10%,
+      rgba(79, 142, 247, 0.06) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 60% 40% at 80% 90%,
+      rgba(167, 139, 250, 0.05) 0%,
+      transparent 60%
+    );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.app {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px 20px 40px;
+}
+
+.inner {
+  width: 100%;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.brand-name {
+  font-size: 22px;
+  font-weight: 500;
+  background: linear-gradient(135deg, var(--electric-blue) 0%, var(--soft-violet) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+
+.brand-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: 3px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.word-count {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.waveform {
+  transition: opacity 0.3s ease;
+}
+
+.transcription-wrapper {
+  border-radius: 16px;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(79, 142, 247, 0.15),
+    rgba(167, 139, 250, 0.08),
+    transparent 60%
+  );
+}
+
+.transcription-inner {
+  border-radius: 15px;
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+#transcription-area {
+  width: 100%;
+  min-height: 200px;
+  background: transparent;
+  border: none;
+  outline: none;
+  resize: none;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.75;
+  padding: 24px 24px 12px;
+}
+
+#transcription-area::placeholder {
+  color: var(--text-muted);
+  font-style: italic;
+  font-size: 15px;
+}
+
+.interim-overlay {
+  padding: 0 24px 8px;
+  pointer-events: none;
+}
+
+.interim-text {
+  color: rgba(79, 142, 247, 0.6);
+  font-size: 16px;
+  font-style: italic;
+  line-height: 1.75;
+  min-height: 20px;
+}
+
+.controls-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px 14px;
+  border-top: 1px solid var(--glass-border);
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.controls-left,
+.controls-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---- Settings grid ---- */
+.settings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.field-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.field-row select {
+  flex: 1;
+}
+
+select,
+input[type="text"] {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 13px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  outline: none;
+  width: 100%;
+}
+
+select option {
+  background: var(--obsidian-light);
+  color: var(--text-primary);
+}
+
+.progress {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--glass-border);
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--electric-blue), var(--soft-violet));
+  transition: width 0.2s ease;
+}
+
+.hint {
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.3px;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .settings-grid {
+    grid-template-columns: 1fr;
+  }
+}
